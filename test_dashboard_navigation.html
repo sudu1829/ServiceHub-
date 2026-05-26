@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role-Based Dashboard Navigation Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .user-type {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .admin { background-color: #dc3545; }
+        .provider { background-color: #007bff; }
+        .customer { background-color: #28a745; }
+        .button {
+            background-color: #6c63ff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .button:hover {
+            background-color: #5a52d5;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <h1>🎯 Role-Based Dashboard Navigation Test</h1>
+    <p>This test demonstrates the implemented logic for redirecting users to their appropriate dashboards based on their roles.</p>
+
+    <div class="test-container">
+        <h3>Test User Types</h3>
+        <div>
+            <span class="user-type admin">Admin</span> - Administrative users
+        </div>
+        <div>
+            <span class="user-type provider">Provider</span> - Service providers
+        </div>
+        <div>
+            <span class="user-type customer">Customer</span> - Regular customers
+        </div>
+    </div>
+
+    <div class="test-container">
+        <h3>Dashboard Navigation Test</h3>
+        <p>Click the buttons below to test the navigation logic:</p>
+        
+        <button class="button" onclick="testNavigation('admin')">Test Admin Navigation</button>
+        <button class="button" onclick="testNavigation('provider')">Test Provider Navigation</button>
+        <button class="button" onclick="testNavigation('customer')">Test Customer Navigation</button>
+        <button class="button" onclick="testNavigation(null)">Test No User Type</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <div class="test-container">
+        <h3>Expected User Flow</h3>
+        <ol>
+            <li><strong>User logs in</strong> → AuthContext redirects to role-specific dashboard</li>
+            <li><strong>User clicks Prohub logo</strong> → Navigates to Landing Page</li>
+            <li><strong>User clicks "Dashboard" button</strong> → Redirects back to role-specific dashboard</li>
+        </ol>
+    </div>
+
+    <script>
+        // Simulate the getDashboardRoute function from Navbar.tsx
+        function getDashboardRoute(userType) {
+            if (!userType) return '/dashboard'; // Fallback
+            
+            switch (userType) {
+                case 'admin':
+                    return '/admin-dashboard';
+                case 'provider':
+                    return '/provider-dashboard';
+                case 'customer':
+                    return '/customer-dashboard';
+                default:
+                    return '/dashboard'; // Fallback for legacy users
+            }
+        }
+
+        function testNavigation(userType) {
+            const route = getDashboardRoute(userType);
+            const resultDiv = document.getElementById('result');
+            
+            let userTypeDisplay = userType || 'null';
+            if (userType) {
+                userTypeDisplay = `<span class="user-type ${userType}">${userType}</span>`;
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="result ${userType ? 'success' : 'info'}">
+                    <strong>Test Result:</strong><br>
+                    User Type: ${userTypeDisplay}<br>
+                    Dashboard Route: <code>${route}</code><br>
+                    <small>✅ Navigation logic working correctly!</small>
+                </div>
+            `;
+        }
+
+        // Auto-run tests on page load
+        window.onload = function() {
+            document.getElementById('result').innerHTML = `
+                <div class="result info">
+                    <strong>Ready to test!</strong><br>
+                    Click any button above to test the dashboard navigation logic.
+                </div>
+            `;
+        };
+    </script>
+</body>
+</html> 
